@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мой школьный дневник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="top"><div><h1>🎒 Мой школьный дневник</h1><p id="date"></p></div><button class="tbtn" id="theme" aria-label="Тема">🌓</button></div>
+ <div class="now" id="now"></div>
+</header>
+<main>
+<section id="p-sch">
+ <div class="days" id="days"></div>
+ <div class="card"><h2 id="dtitle">Расписание</h2><div id="lessons"></div></div>
+ <div class="card"><h3>Добавить урок</h3><div class="row">
+  <input id="ls" placeholder="Предмет"><input id="lr" placeholder="Кабинет"><input id="lt" type="time" value="08:30"><input id="le" type="time" value="09:15">
+  <button class="btn" id="addL">Добавить</button></div></div>
+ <div class="card"><h3>🔔 Напоминания</h3><div class="row"><select id="rem">
+  <option value="0">Выключены</option><option value="5">За 5 минут</option><option value="10">За 10 минут</option><option value="15">За 15 минут</option><option value="30">За 30 минут</option></select></div>
+  <p style="color:var(--mu);font-size:13px;margin:8px 0 0">Напоминание появится сверху, пока открыта страница.</p></div>
+</section>
+
+<section id="p-gr" class="hid">
+ <div class="stats"><div class="st"><b id="avg">–</b><span>Средний балл</span></div><div class="st"><b id="cnt">0</b><span>Оценок</span></div><div class="st"><b id="best">–</b><span>Лучший предмет</span></div></div>
+ <div class="card"><h3>Добавить оценку</h3><div class="row"><select id="gs"></select>
+  <select id="gv"><option>5</option><option>4</option><option>3</option><option>2</option></select><button class="btn" id="addG">Добавить</button></div></div>
+ <div id="grades"></div>
+</section>
+
+<section id="p-ex" class="hid">
+ <div class="card"><h3>Добавить экзамен</h3><div class="row"><select id="es"></select><input id="ed" type="date"><input id="en" placeholder="Заметка (тема, кабинет)"><button class="btn" id="addE">Добавить</button></div></div>
+ <div id="exams"></div>
+</section>
+
+<section id="p-at" class="hid">
+ <div class="stats"><div class="st"><b id="apc">–</b><span>Посещаемость</span></div><div class="st"><b id="aab">0</b><span>Пропусков</span></div><div class="st"><b id="alt">0</b><span>Опозданий</span></div></div>
+ <div class="card"><h3>Отметить урок</h3><div class="row"><select id="as"></select><input id="ad" type="date"><select id="av"><option value="p">Был</option><option value="l">Опоздал</option><option value="a">Пропустил</option></select><button class="btn" id="addA">Отметить</button></div></div>
+ <div class="card"><h3>Журнал</h3><div id="alog"></div></div>
+</section>
+
+<section id="p-hp" class="hid">
+ <div class="card"><h2>🎯 Какая оценка мне нужна?</h2>
+  <div class="row"><select id="cs"></select><input id="ct" type="number" step="0.1" min="2" max="5" placeholder="Цель, напр. 4.5"><input id="cn" type="number" min="1" max="10" placeholder="Сколько оценок ещё получу"></div>
+  <p style="margin:10px 0 0"><button class="btn" id="calc">Рассчитать</button></p><div class="res hid" id="cres"></div></div>
+ <div class="card"><h2>Помощь</h2>
+  <details><summary>Как добавить урок?</summary><p>Выбери день недели, заполни предмет, кабинет и время, нажми «Добавить». Удалить урок можно крестиком.</p></details>
+  <details><summary>Как работают напоминания?</summary><p>Во вкладке «Расписание» выбери, за сколько минут напоминать. Когда урок близко, сверху появится уведомление.</p></details>
+  <details><summary>Как считается средний балл?</summary><p>Это среднее арифметическое всех оценок по предмету. Общий балл считается по средним баллам предметов.</p></details>
+  <details><summary>Где хранятся данные?</summary><p>Только в твоём браузере на этом устройстве. На другом устройстве дневник будет пустым.</p></details>
+  <details><summary>Как сбросить всё?</summary><p>Нажми кнопку ниже. Это удалит все данные без возможности восстановления.</p></details>
+  <p><button class="btn sub" id="reset">Сбросить данные</button> <span id="rq" class="hid"> Точно? <button class="btn" id="ryes">Да, удалить</button></span></p></div>
+</section>
+</main>
+</div>
+<div id="toast"></div>
+<nav id="nav">
+ <button data-p="sch" class="on"><span>📅</span>Уроки</button>
+ <button data-p="gr"><span>⭐</span>Оценки</button>
+ <button data-p="ex"><span>📝</span>Экзамены</button>
+ <button data-p="at"><span>✅</span>Посещ.</button>
+ <button data-p="hp"><span>💡</span>Помощь</button>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>
